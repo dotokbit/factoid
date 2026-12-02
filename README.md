@@ -57,14 +57,9 @@ com.example.factoid
 #### Build and run
 
 1. Clone the repository:
-
-bash
-
+```bash
 git clone https://github.com/dotokbit/factoid.git
-
-Use code with caution.
-
-Copy code to clipboard.
+```
 2. Open the project folder in **Android Studio** (Ladybug / Meerkat version or newer with AGP 9.0+ support).
 3. Wait for Gradle synchronization to complete and run the app configuration on an emulator or device (API 26+).
 
