@@ -1,3 +1,5 @@
+**Languages:** English | [Русский](PRIVACY.ru.md)
+
 #### Privacy Policy for Factoid
 
 **Effective Date:** November 30, 2026  
