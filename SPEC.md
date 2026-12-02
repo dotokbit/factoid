@@ -1,3 +1,5 @@
+**Languages:** English | [Русский](SPEC.ru.md)
+
 # TECHNICAL SPECIFICATION (TS) FOR MVP ANDROID APP DEVELOPMENT
 
 **Project name:** Factoid (working title)
