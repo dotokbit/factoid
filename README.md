@@ -1,3 +1,5 @@
+**Languages:** English | [Русский](README.ru.md)
+
 #### Factoid — a visual board of atomic facts
 
 **Factoid** is a minimalist local Android app for quickly capturing and visually structuring short thesis-style notes (facts).
