@@ -41,6 +41,7 @@ import com.example.factoid.ui.screens.NotebookScreen
 import com.example.factoid.ui.screens.SearchScreen
 import com.example.factoid.ui.screens.SettingsScreen
 import com.example.factoid.ui.screens.TrashScreen
+import com.example.factoid.ui.screens.HelpScreen
 import com.example.factoid.ui.screens.AboutScreen
 import kotlinx.coroutines.launch
 
@@ -53,6 +54,9 @@ object Routes {
     const val TRASH = "trash"
     const val SETTINGS = "settings"
     const val ABOUT = "about"
+
+    const val HELP = "help"
+
 
     fun notebook(notebookId: Long): String = "notebook/$notebookId"
 }
@@ -139,6 +143,9 @@ fun AppNavigation(
                         onOpenSettings = {
                             navController.navigate(Routes.SETTINGS) { launchSingleTop = true }
                         },
+                        onOpenHelp = {
+                            navController.navigate(Routes.HELP) { launchSingleTop = true }
+                        },
                         onOpenAbout = {
                             navController.navigate(Routes.ABOUT) { launchSingleTop = true }
                         }
@@ -207,6 +214,13 @@ fun AppNavigation(
                         onBack = { navController.popBackStack() }
                     )
                 }
+
+                composable(Routes.HELP) {
+                    HelpScreen(
+                        onBack = { navController.popBackStack() }
+                    )
+                }
+
                 composable(Routes.ABOUT) {
                     AboutScreen(
                         onBack = { navController.popBackStack() }

@@ -64,10 +64,51 @@ class FactoidRepository(
             if (first != null && boardDao.count() > 0) {
                 first.id
             } else {
-                boardDao.insert(BoardEntity(name = DEFAULT_BOARD_NAME, createdAt = now()))
+                val createdAt = now()
+                val boardId = boardDao.insert(
+                    BoardEntity(name = DEFAULT_BOARD_NAME, createdAt = createdAt)
+                )
+                val groupId = groupDao.insert(
+                    GroupEntity(
+                        boardId = boardId,
+                        name = "Начало работы",
+                        colorIndex = 8,
+                        createdAt = createdAt
+                    )
+                )
+                val notebookId = notebookDao.insert(
+                    NotebookEntity(
+                        boardId = boardId,
+                        name = "Памятка",
+                        colorIndex = 0,
+                        createdAt = createdAt,
+                        groupId = groupId
+                    )
+                )
+                val tips = listOf(
+                    "Матрешка: Доска → Группа → Блокнот → Факт (до 60 знаков)",
+                    "«+» внизу — запись мысли за 3 секунды, можно в «Хранилище»",
+                    "Долгий тап: создать группу, сменить цвет, перенести, удалить",
+                    "Локально, без интернета. Резерв копия — в «Настройках»"
+                )
+                tips.forEachIndexed { index, text ->
+                    val ts = createdAt + index + 1
+                    factoidDao.insert(
+                        FactoidEntity(
+                            text = text,
+                            boardId = boardId,
+                            notebookId = notebookId,
+                            createdAt = ts,
+                            updatedAt = ts,
+                            isDeleted = false
+                        )
+                    )
+                }
+                boardId
             }
         }
     }
+
 
     suspend fun resolveActiveBoardId(preferredBoardId: Long?): Long {
         if (preferredBoardId != null && boardDao.getById(preferredBoardId) != null) {

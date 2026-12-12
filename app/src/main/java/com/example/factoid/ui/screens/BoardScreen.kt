@@ -106,6 +106,7 @@ fun BoardScreen(
     onOpenSearch: () -> Unit,
     onOpenTrash: () -> Unit,
     onOpenSettings: () -> Unit,
+    onOpenHelp: () -> Unit,
     onOpenAbout: () -> Unit
 ) {
     val boards by viewModel.boards.collectAsState()
@@ -213,6 +214,15 @@ fun BoardScreen(
                             onOpenSettings()
                         }
                     )
+                    DrawerItem(
+                        label = "Как пользоваться",
+                        onClick = {
+                            closeDrawer()
+                            onOpenHelp()
+                        }
+                    )
+
+
                     DrawerItem(
                         label = "О программе",
                         onClick = {
