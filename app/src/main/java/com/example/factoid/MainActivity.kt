@@ -28,6 +28,12 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        runCatching {
+            com.yandex.mobile.ads.common.YandexAds.initialize(this) {}
+        }.onFailure {
+            android.util.Log.e("YandexAds", "Ошибка инициализации SDK", it)
+        }
+
         setContent {
             FactoidTheme {
                 Surface(
