@@ -363,7 +363,8 @@ fun GroupPickerDialog(
 fun QuickAddSheet(
     notebooks: List<NotebookEntity>,
     onConfirm: (String, QuickAddDestination) -> Unit,
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
+    maxLength: Int = 60
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     var text by rememberSaveable { mutableStateOf("") }
@@ -405,8 +406,8 @@ fun QuickAddSheet(
             )
             OutlinedTextField(
                 value = text,
-                onValueChange = { if (it.length <= 60) text = it },
-                supportingText = { Text("${text.length} / 60") },
+                onValueChange = { if (it.length <= maxLength) text = it },
+                supportingText = { Text("${text.length} / $maxLength") },
                 label = { Text("Текст заметки") },
                 minLines = 3,
                 maxLines = 6,

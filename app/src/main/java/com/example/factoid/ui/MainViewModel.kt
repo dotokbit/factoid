@@ -13,6 +13,7 @@ import com.example.factoid.data.repository.BoardContent
 import com.example.factoid.data.repository.FactoidRepository
 import com.example.factoid.data.repository.QuickAddDestination
 import com.example.factoid.data.repository.SortMode
+import com.example.factoid.data.ProPreferences
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
@@ -52,10 +53,24 @@ data class RestoreState(
 }
 
 @OptIn(ExperimentalCoroutinesApi::class, FlowPreview::class)
-class MainViewModel(private val repository: FactoidRepository) : ViewModel() {
+class MainViewModel(
+    private val repository: FactoidRepository,
+    private val proPreferences: ProPreferences
+) : ViewModel() {
 
     private val _isReady = MutableStateFlow(false)
     val isReady: StateFlow<Boolean> = _isReady.asStateFlow()
+
+    val isPro: StateFlow<Boolean> = proPreferences.isPro
+
+    val maxFactoidLength: StateFlow<Int> = isPro
+        .map { pro -> if (pro) 200 else 60 }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, 60)
+
+    fun setProStatus(enabled: Boolean) {
+        proPreferences.setPro(enabled)
+    }
+
 
     private val _activeBoardId = MutableStateFlow<Long?>(null)
     val activeBoardId: StateFlow<Long?> = _activeBoardId.asStateFlow()
@@ -582,13 +597,14 @@ class MainViewModel(private val repository: FactoidRepository) : ViewModel() {
 }
 
 class MainViewModelFactory(
-    private val repository: FactoidRepository
+    private val repository: FactoidRepository,
+    private val proPreferences: ProPreferences
 ) : ViewModelProvider.Factory {
     @Suppress("UNCHECKED_CAST")
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         require(modelClass.isAssignableFrom(MainViewModel::class.java)) {
             "Unknown ViewModel class: ${modelClass.name}"
         }
-        return MainViewModel(repository) as T
+        return MainViewModel(repository, proPreferences) as T
     }
 }

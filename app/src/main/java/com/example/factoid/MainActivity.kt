@@ -22,7 +22,10 @@ class MainActivity : ComponentActivity() {
     }
 
     private val viewModel: MainViewModel by viewModels {
-        MainViewModelFactory(repository)
+        MainViewModelFactory(
+            repository = repository,
+            proPreferences = com.example.factoid.data.ProPreferences(applicationContext)
+        )
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

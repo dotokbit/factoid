@@ -198,7 +198,8 @@ internal fun TargetRow(
 internal fun FactoidEditDialog(
     initialText: String,
     onConfirm: (String) -> Unit,
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
+    maxLength: Int = 60
 ) {
     var value by rememberSaveable(initialText) { mutableStateOf(initialText) }
     AlertDialog(
@@ -207,7 +208,8 @@ internal fun FactoidEditDialog(
         text = {
             OutlinedTextField(
                 value = value,
-                onValueChange = { if (it.length <= 60) value = it },
+                onValueChange = { if (it.length <= maxLength) value = it },
+                supportingText = { Text("${value.length} / $maxLength") },
                 label = { Text("Текст заметки") },
                 minLines = 3,
                 maxLines = 8,
@@ -280,6 +282,7 @@ internal fun FactoidActionsDialogs(
     allowMoveToInbox: Boolean
 ) {
     val factoid = state.factoid ?: return
+    val maxFactoidLength by viewModel.maxFactoidLength.collectAsState()
     when (state.step) {
         FactoidStep.MENU -> ActionMenuDialog(
             title = "Заметка",
@@ -299,7 +302,8 @@ internal fun FactoidActionsDialogs(
                 viewModel.editFactoid(factoid.id, it)
                 state.close()
             },
-            onDismiss = { state.close() }
+            onDismiss = { state.close() },
+            maxLength = maxFactoidLength
         )
         FactoidStep.MOVE -> MoveTargetDialog(
             title = "Переместить",
@@ -327,6 +331,7 @@ fun NotebookScreen(
     val notebook by viewModel.selectedNotebook.collectAsState()
     val factoids by viewModel.notebookFactoids.collectAsState()
     val notebooks by viewModel.notebooks.collectAsState()
+    val maxFactoidLength by viewModel.maxFactoidLength.collectAsState()
     val state = rememberFactoidActionsState()
     var showAddDialog by rememberSaveable { mutableStateOf(false) }
 
@@ -418,9 +423,9 @@ fun NotebookScreen(
                     Column {
                         OutlinedTextField(
                             value = newText,
-                            onValueChange = { if (it.length <= 200) newText = it },
+                            onValueChange = { if (it.length <= maxFactoidLength) newText = it },
                             label = { Text("Текст заметки") },
-                            supportingText = { Text("${newText.length} / 200") },
+                            supportingText = { Text("${newText.length} / $maxFactoidLength") },
                             minLines = 3,
                             maxLines = 6,
                             keyboardOptions = KeyboardOptions(

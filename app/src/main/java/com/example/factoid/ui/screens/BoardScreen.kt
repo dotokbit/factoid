@@ -114,6 +114,8 @@ fun BoardScreen(
     val boards by viewModel.boards.collectAsState()
     val activeBoard by viewModel.activeBoard.collectAsState()
     val content by viewModel.boardContent.collectAsState()
+    val isPro by viewModel.isPro.collectAsState()
+    val maxFactoidLength by viewModel.maxFactoidLength.collectAsState()
     val groups by viewModel.groups.collectAsState()
     val notebooks by viewModel.notebooks.collectAsState()
     val factoidsMap by viewModel.notebookFactoidsMap.collectAsState()
@@ -265,26 +267,33 @@ fun BoardScreen(
                 }
             },
             bottomBar = {
-                androidx.compose.ui.viewinterop.AndroidView(
-                    factory = { context ->
-                        runCatching {
-                            val adWidthDp = (context.resources.displayMetrics.widthPixels /
-                                    context.resources.displayMetrics.density).toInt()
-                            com.yandex.mobile.ads.banner.BannerAdView(context).apply {
-                                setAdSize(
-                                    com.yandex.mobile.ads.banner.BannerAdSize.sticky(context, adWidthDp)
-                                )
-                                loadAd(
-                                    com.yandex.mobile.ads.common.AdRequest.Builder(YANDEX_BANNER_ID).build()
-                                )
+                if (!isPro) {
+                    androidx.compose.ui.viewinterop.AndroidView(
+                        factory = { context ->
+                            runCatching {
+                                val adWidthDp = (context.resources.displayMetrics.widthPixels /
+                                        context.resources.displayMetrics.density).toInt()
+                                com.yandex.mobile.ads.banner.BannerAdView(context).apply {
+                                    setAdSize(
+                                        com.yandex.mobile.ads.banner.BannerAdSize.sticky(
+                                            context,
+                                            adWidthDp
+                                        )
+                                    )
+                                    loadAd(
+                                        com.yandex.mobile.ads.common.AdRequest.Builder(
+                                            YANDEX_BANNER_ID
+                                        ).build()
+                                    )
+                                }
+                            }.getOrElse { error ->
+                                android.util.Log.e("YandexAds", "Ошибка загрузки баннера", error)
+                                android.view.View(context)
                             }
-                        }.getOrElse { error ->
-                            android.util.Log.e("YandexAds", "Ошибка загрузки баннера", error)
-                            android.view.View(context)
-                        }
-                    },
-                    modifier = Modifier.fillMaxWidth()
-                )
+                        },
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
             }
 
         ) { padding ->
@@ -315,7 +324,8 @@ fun BoardScreen(
         QuickAddSheet(
             notebooks = notebooks,
             onConfirm = { text, destination -> viewModel.quickAdd(text, destination) },
-            onDismiss = { viewModel.dismissQuickAdd() }
+            onDismiss = { viewModel.dismissQuickAdd() },
+            maxLength = maxFactoidLength
         )
     }
 

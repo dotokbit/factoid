@@ -47,6 +47,8 @@ fun SettingsScreen(
     onBack: () -> Unit
 ) {
     val isBusy by viewModel.isBackupBusy.collectAsState()
+    val isPro by viewModel.isPro.collectAsState()
+
 
     val exportLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.CreateDocument("application/json")
@@ -97,6 +99,48 @@ fun SettingsScreen(
                         text = "Выполняется операция…",
                         style = MaterialTheme.typography.bodyMedium
                     )
+                }
+            }
+
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.secondaryContainer
+                )
+            ) {
+                Column(
+                    modifier = Modifier.padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Text(
+                        text = if (isPro) "Factoid Pro активен" else "Factoid Pro — 100 ₽ навсегда",
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                    Text(
+                        text = "• Полное отключение рекламного баннера внизу экрана\n" +
+                                "• Увеличение лимита заметки с 60 до 200 символов",
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                    Spacer(modifier = Modifier.height(4.dp))
+                    if (isPro) {
+                        OutlinedButton(
+                            onClick = { viewModel.setProStatus(false) },
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Text("Вернуться на базовую версию (тест)")
+                        }
+                    } else {
+                        Button(
+                            onClick = {
+                                // TODO: позже подключим сюда оплату ЮKassa
+                                viewModel.setProStatus(true)
+                            },
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Text("Подключить Pro за 100 ₽")
+                        }
+                    }
                 }
             }
 
