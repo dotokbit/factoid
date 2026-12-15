@@ -28,6 +28,11 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -48,6 +53,8 @@ fun SettingsScreen(
 ) {
     val isBusy by viewModel.isBackupBusy.collectAsState()
     val isPro by viewModel.isPro.collectAsState()
+    var showPaymentStubDialog by remember { mutableStateOf(false) }
+
 
 
     val exportLauncher = rememberLauncherForActivityResult(
@@ -119,23 +126,21 @@ fun SettingsScreen(
                     )
                     Text(
                         text = "• Полное отключение рекламного баннера внизу экрана\n" +
-                                "• Увеличение лимита заметки с 60 до 200 символов",
+                                "• Увеличение лимита заметки с 60 до 200 символов\n" +
+                                "• Разовая покупка без подписок и скрытых платежей",
                         style = MaterialTheme.typography.bodyMedium
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     if (isPro) {
-                        OutlinedButton(
-                            onClick = { viewModel.setProStatus(false) },
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            Text("Вернуться на базовую версию (тест)")
-                        }
+                        Text(
+                            text = "Спасибо за поддержку! Все возможности Pro уже включены.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSecondaryContainer
+                        )
                     } else {
                         Button(
-                            onClick = {
-                                // TODO: позже подключим сюда оплату ЮKassa
-                                viewModel.setProStatus(true)
-                            },
+                            // TODO: сюда вставим вызов оплаты ЮKassa вместо showPaymentStubDialog = true
+                            onClick = { showPaymentStubDialog = true },
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Text("Подключить Pro за 100 ₽")
@@ -143,6 +148,7 @@ fun SettingsScreen(
                     }
                 }
             }
+
 
             SettingsSection(
                 title = "Экспорт данных",
@@ -186,6 +192,23 @@ fun SettingsScreen(
                 }
             }
         }
+    }
+    if (showPaymentStubDialog) {
+        AlertDialog(
+            onDismissRequest = { showPaymentStubDialog = false },
+            title = { Text("Подключение Factoid Pro") },
+            text = {
+                Text(
+                    "Оплата через ЮKassa (100 ₽ за постоянный доступ без рекламы и с лимитом 200 символов) " +
+                            "сейчас проходит подключение платёжного шлюза. Возможность оплаты появится в ближайшем обновлении!"
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = { showPaymentStubDialog = false }) {
+                    Text("Понятно")
+                }
+            }
+        )
     }
 }
 
