@@ -189,6 +189,7 @@ fun BoardScreen(
                         onClick = { viewModel.setSortMode(SortMode.CREATED_AT) }
                     )
                     HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp, horizontal = 16.dp))
+                    DrawerHeader("На доске")
                     DrawerItem(
                         label = "Создать группу",
                         onClick = {
@@ -211,6 +212,8 @@ fun BoardScreen(
                             onOpenTrash()
                         }
                     )
+                    HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp, horizontal = 16.dp))
+                    DrawerHeader("Приложение")
                     DrawerItem(
                         label = "Настройки",
                         onClick = {
