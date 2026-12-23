@@ -82,7 +82,6 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.TextButton
 import com.example.factoid.data.local.entity.FactoidEntity
 
-private const val YANDEX_BANNER_ID = "R-M-20646521-1"
 
 private sealed interface BoardDialog {
     data object CreateGroup : BoardDialog
@@ -274,35 +273,6 @@ fun BoardScreen(
             floatingActionButton = {
                 FloatingActionButton(onClick = { viewModel.showQuickAdd() }) {
                     Icon(Icons.Default.Add, contentDescription = "Быстрый ввод")
-                }
-            },
-            bottomBar = {
-                if (!isPro) {
-                    androidx.compose.ui.viewinterop.AndroidView(
-                        factory = { context ->
-                            runCatching {
-                                val adWidthDp = (context.resources.displayMetrics.widthPixels /
-                                        context.resources.displayMetrics.density).toInt()
-                                com.yandex.mobile.ads.banner.BannerAdView(context).apply {
-                                    setAdSize(
-                                        com.yandex.mobile.ads.banner.BannerAdSize.sticky(
-                                            context,
-                                            adWidthDp
-                                        )
-                                    )
-                                    loadAd(
-                                        com.yandex.mobile.ads.common.AdRequest.Builder(
-                                            YANDEX_BANNER_ID
-                                        ).build()
-                                    )
-                                }
-                            }.getOrElse { error ->
-                                android.util.Log.e("YandexAds", "Ошибка загрузки баннера", error)
-                                android.view.View(context)
-                            }
-                        },
-                        modifier = Modifier.fillMaxWidth()
-                    )
                 }
             }
 
