@@ -78,6 +78,8 @@ import com.example.factoid.ui.components.paletteColorAt
 import com.example.factoid.ui.components.readableContentColor
 import kotlinx.coroutines.launch
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.TextButton
 import com.example.factoid.data.local.entity.FactoidEntity
 
 private const val YANDEX_BANNER_ID = "R-M-20646521-1"
@@ -127,6 +129,7 @@ fun BoardScreen(
     val scope = rememberCoroutineScope()
     val haptic = LocalHapticFeedback.current
     var dialog by remember { mutableStateOf<BoardDialog?>(null) }
+    var showBoardLimitDialog by remember { mutableStateOf(false) }
 
     val closeDrawer: () -> Unit = { scope.launch { drawerState.close() } }
 
@@ -157,7 +160,11 @@ fun BoardScreen(
                         label = "Создать доску",
                         onClick = {
                             closeDrawer()
+                            if (!isPro && boards.size >= 2) {
+                                showBoardLimitDialog = true
+                            } else {
                             dialog = BoardDialog.CreateBoard
+                            }
                         }
                     )
                     if (activeBoard != null) {
@@ -499,7 +506,35 @@ fun BoardScreen(
             )
         }
     }
+    if (showBoardLimitDialog) {
+        AlertDialog(
+            onDismissRequest = { showBoardLimitDialog = false },
+            title = { Text("Лимит базовой версии") },
+            text = {
+                Text(
+                    "В бесплатной версии можно создать до 2 досок. " +
+                            "Подключите Factoid Pro в Настройках, чтобы создавать неограниченное количество досок и убрать рекламу."
+                )
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        showBoardLimitDialog = false
+                        onOpenSettings()
+                    }
+                ) {
+                    Text("Перейти в Настройки")
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showBoardLimitDialog = false }) {
+                    Text("Понятно")
+                }
+            }
+        )
+    }
 }
+
 
 @Composable
 private fun DrawerHeader(title: String) {

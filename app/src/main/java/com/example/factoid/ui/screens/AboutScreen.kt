@@ -149,11 +149,12 @@ fun AboutScreen(
 
                     OutlinedButton(
                         onClick = {
+                            val rustoreUrl = "https://www.rustore.ru/catalog/app/com.dotokbit.factoid"
                             val shareIntent = Intent(Intent.ACTION_SEND).apply {
                                 type = "text/plain"
                                 putExtra(
                                     Intent.EXTRA_TEXT,
-                                    "Попробуй Factoid — удобную визуальную доску для коротких заметок и фактов: https://google.com{context.packageName}"
+                                    "Попробуй Factoid — удобную визуальную доску для коротких заметок и фактов: $rustoreUrl"
                                 )
                             }
                             context.startActivity(
@@ -173,10 +174,10 @@ fun AboutScreen(
 
                     OutlinedButton(
                         onClick = {
-                            val marketUri = Uri.parse("market://details?id=${context.packageName}")
-                            val webUri = Uri.parse("https://google.com{context.packageName}")
+                            val appUri = Uri.parse("rustore://catalog/app/com.dotokbit.factoid")
+                            val webUri = Uri.parse("https://www.rustore.ru/catalog/app/com.dotokbit.factoid")
                             runCatching {
-                                context.startActivity(Intent(Intent.ACTION_VIEW, marketUri))
+                                context.startActivity(Intent(Intent.ACTION_VIEW, appUri))
                             }.onFailure {
                                 runCatching {
                                     context.startActivity(Intent(Intent.ACTION_VIEW, webUri))
@@ -191,7 +192,7 @@ fun AboutScreen(
                             modifier = Modifier.size(18.dp)
                         )
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text("Оценить приложение")
+                        Text("Оценить приложение в RuStore")
                     }
                 }
             }

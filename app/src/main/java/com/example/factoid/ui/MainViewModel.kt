@@ -204,6 +204,10 @@ class MainViewModel(
     }
 
     fun createBoard(name: String) {
+        if (!isPro.value && boards.value.size >= 2) {
+            emitMessage("В базовой версии доступно до 2 досок. Подключите Factoid Pro в Настройках!", true)
+            return
+        }
         launchCatching("Не удалось создать доску") {
             val id = repository.createBoard(name)
             resetBoardScopedState()

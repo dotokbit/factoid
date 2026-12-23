@@ -59,7 +59,7 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.2")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
 
-    implementation("com.yandex.android:mobileads:8.8.0")
+    implementation("com.yandex.android:mobileads:8.8.1")
 
 
     testImplementation(libs.junit)
